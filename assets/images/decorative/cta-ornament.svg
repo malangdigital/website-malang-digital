@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+<title>CTA Ornament</title>
+<desc>Elegant emerald and muted gold botanical ornament for a call-to-action section.</desc>
+
+<!-- flowing gold arc -->
+<path d="M40 282C178 330 304 316 402 244S620 120 760 164"
+      stroke="#B89A62" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+<path d="M72 314C218 350 326 330 426 264S626 158 786 190"
+      stroke="#B89A62" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+
+<!-- botanical stem -->
+<path d="M612 302C596 254 608 204 656 157C688 126 719 108 752 94"
+      stroke="#F8F5EE" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+
+<!-- leaves -->
+<path d="M628 257C598 245 580 220 584 193C610 194 630 216 628 257Z"
+      fill="#1F5C4A" opacity=".9"/>
+<path d="M641 226C652 195 675 179 704 181C700 209 679 227 641 226Z"
+      fill="#B89A62" opacity=".85"/>
+<path d="M620 282C590 278 570 260 566 236C592 234 614 249 620 282Z"
+      fill="#1F5C4A" opacity=".72"/>
+<path d="M660 195C669 166 692 148 720 151C715 177 696 193 660 195Z"
+      fill="#F8F5EE" opacity=".7"/>
+
+<!-- subtle gold sparkles -->
+<path d="M518 102v28M504 116h28" stroke="#B89A62" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M742 278v22M731 289h22" stroke="#B89A62" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+<circle cx="548" cy="154" r="4" fill="#F8F5EE" opacity=".8"/>
+<circle cx="704" cy="303" r="5" fill="#B89A62" opacity=".7"/>
+</svg>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | Malang Digital</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+body{background:var(--ivory)}.admin-shell{min-height:100vh}.admin-top{border-bottom:1px solid var(--border);background:rgba(255,253,248,.94);position:sticky;top:0;z-index:20}.admin-top .container{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}.brand-mini{display:flex;align-items:center;gap:10px}.brand-mini img{width:42px;height:42px;border-radius:50%;object-fit:cover}.brand-mini strong{font:600 22px var(--serif);color:var(--deep)}.admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn-small{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#fffdf8;color:var(--deep);font-weight:700;cursor:pointer}.btn-small.primary{background:var(--emerald);color:#fff;border-color:var(--emerald)}.btn-small.danger{background:#8c4f42;color:#fff;border-color:#8c4f42}.admin-main{padding:36px 0}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.metric .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px}.metric .value{font:700 34px var(--serif);color:var(--deep);margin-top:5px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0;flex-wrap:wrap}.toolbar-left{display:flex;gap:8px;flex-wrap:wrap}.toolbar input,.toolbar select,.toolbar textarea,.catalog-form input,.catalog-form select,.catalog-form textarea{padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:inherit;font-size:12px}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface)}table{width:100%;border-collapse:collapse;min-width:980px}th,td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;font-size:11px;vertical-align:top}th{background:#f3eee3;color:var(--deep);font-size:10px;text-transform:uppercase;letter-spacing:.7px}td strong{color:var(--deep)}.tag{display:inline-flex;padding:5px 8px;border-radius:999px;background:#e7f0ec;color:var(--emerald);font-size:9px;font-weight:800}.tag.pay{background:#f5efe2;color:#8a6a2f}.tag.off{background:#eee;color:#777}.actions-cell{display:flex;gap:6px;flex-wrap:wrap}.modal-backdrop{position:fixed;inset:0;background:rgba(21,63,52,.35);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-backdrop.show{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 30px 90px rgba(21,63,52,.2)}.modal h2{font:600 32px var(--serif);color:var(--deep);margin:4px 0 16px}.modal label{display:block;font-size:10px;color:var(--muted);margin:10px 0 6px;font-weight:700}.modal input,.modal select,.modal textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:12px;background:#fff;box-sizing:border-box}.modal textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-grid .full{grid-column:1/-1}.auth{max-width:440px;margin:80px auto}.auth .card{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px}.auth h1{font:600 40px var(--serif);color:var(--deep);margin:6px 0}.auth p{color:var(--muted);font-size:11px;line-height:1.6}.auth input{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:12px 0;font:inherit;box-sizing:border-box}.error{color:#8c4f42;font-size:11px;margin-top:8px}.tabs{display:flex;gap:8px;margin:28px 0 8px;flex-wrap:wrap}.tab{border:1px solid var(--border);background:#fffdf8;color:var(--deep);padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}.tab.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}.panel{display:none}.panel.active{display:block}.catalog-preview{width:56px;height:42px;border-radius:7px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:8px;color:#777}.catalog-preview img{width:100%;height:100%;object-fit:cover}.import-box{padding:16px;border:1px dashed var(--border);border-radius:12px;background:#fffdf8;margin-bottom:16px}.muted{font-size:11px;color:var(--muted)}
+@media(max-width:900px){.admin-grid{grid-template-columns:repeat(2,1fr)}.field-grid{grid-template-columns:1fr}.field-grid .full{grid-column:auto}}@media(max-width:640px){.admin-grid{grid-template-columns:1fr}.admin-top .container{align-items:flex-start}.brand-mini strong{font-size:18px}.admin-main{padding:24px 0}.admin-actions{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth"><div class="card"><div class="eyebrow">MALANG DIGITAL</div><h1>Admin Dashboard</h1><p>Kelola order dan katalog dari satu tempat. Admin Key hanya disimpan sementara di session browser.</p><input id="admin-key" type="password" placeholder="Admin Key" autocomplete="current-password"><button id="login" class="btn btn-primary">Masuk Dashboard</button><div id="auth-error" class="error"></div></div></div>
+
+<div id="app" class="admin-shell" style="display:none">
+<header class="admin-top"><div class="container"><div class="brand-mini"><img src="../assets/images/branding/logo-malang-digital-transparent.png" alt="Malang Digital"><div><strong>Malang Digital</strong><div style="font-size:9px;color:var(--muted)">Order &amp; Catalog Management</div></div></div><div class="admin-actions"><button type="button" class="btn-small" id="refresh">Refresh</button><a class="btn-small" href="../cek-status.html">Customer Status</a><button type="button" class="btn-small" id="logout">Logout</button></div></div></header>
+<main class="admin-main"><div class="container"><div class="eyebrow">ADMIN</div><h1 style="font:600 48px var(--serif);color:var(--deep);margin:6px 0 0">Management Center</h1><p style="font-size:12px;color:var(--muted);max-width:760px">Kelola status order dan katalog publik tanpa mengubah alur website customer.</p>
+<div class="tabs"><button type="button" class="tab active" data-tab="orders">Order</button><button type="button" class="tab" data-tab="catalog">Katalog</button></div>
+
+<section id="orders-panel" class="panel active">
+<div class="admin-grid"><div class="metric"><div class="label">Total Order</div><div id="m-total" class="value">–</div></div><div class="metric"><div class="label">Undangan</div><div id="m-inv" class="value">–</div></div><div class="metric"><div class="label">Website</div><div id="m-web" class="value">–</div></div><div class="metric"><div class="label">Belum Lunas</div><div id="m-pay" class="value">–</div></div></div>
+<div class="toolbar"><div class="toolbar-left"><input id="search" placeholder="Cari Order ID / customer..."><select id="service"><option value="">Semua layanan</option><option>Undangan Digital</option><option>Website</option></select><select id="statusFilter"><option value="">Semua status</option></select><select id="paymentFilter"><option value="">Semua pembayaran</option><option>BELUM</option><option>DP</option><option>LUNAS</option></select><select id="sortOrders" aria-label="Urutkan order"><option value="updated-desc">Terbaru</option><option value="updated-asc">Terlama</option><option value="order-asc">Order ID A-Z</option><option value="order-desc">Order ID Z-A</option><option value="customer-asc">Customer A-Z</option><option value="customer-desc">Customer Z-A</option></select></div></div>
+<div id="message" class="muted" style="margin:8px 0"></div>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Layanan</th><th>Paket</th><th>Status</th><th>Pembayaran</th><th>Update</th><th>Aksi</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+</section>
+
+<section id="catalog-panel" class="panel">
+<div class="toolbar"><div><h2 style="font:600 34px var(--serif);color:var(--deep);margin:0">Katalog Publik</h2><div class="muted">Perubahan di sini akan tampil di halaman portofolio dan detail katalog.</div></div><div class="toolbar-left"><button type="button" class="btn-small" id="import-defaults">Impor Katalog Lama</button><button type="button" class="btn-small primary" id="new-catalog">+ Tambah Katalog</button></div></div>
+<div id="catalog-message" class="muted" style="margin:8px 0"></div>
+<div class="table-wrap"><table><thead><tr><th>Preview</th><th>Nama</th><th>Tipe</th><th>Kategori</th><th>Slug</th><th>Status</th><th>Urutan</th><th>Aksi</th></tr></thead><tbody id="catalog-body"></tbody></table></div>
+</section>
+</div></main></div>
+
+<div id="order-modal" class="modal-backdrop"><div class="modal"><div class="eyebrow">UPDATE ORDER</div><h2 id="modal-title">Edit Order</h2><form id="edit-form"><input type="hidden" id="edit-order-id"><label>Status</label><select id="edit-status"></select><label>Payment Status</label><select id="edit-payment"><option>BELUM</option><option>DP</option><option>LUNAS</option></select><label>Catatan publik</label><textarea id="edit-note" placeholder="Catatan yang boleh dilihat customer saat cek status."></textarea><div class="modal-actions"><button type="button" class="btn-small" id="cancel-edit">Batal</button><button type="submit" class="btn-small primary">Simpan Perubahan</button></div></form></div></div>
+
+<div id="catalog-modal" class="modal-backdrop"><div class="modal"><div class="eyebrow">CATALOG CMS</div><h2 id="catalog-modal-title">Tambah Katalog</h2><form id="catalog-form"><input type="hidden" id="catalog-id"><div class="field-grid"><div><label>Tipe</label><select id="catalog-type"><option value="invitation">Undangan</option><option value="website">Website</option></select></div><div><label>Nama</label><input id="catalog-name" required></div><div><label>Kategori</label><input id="catalog-category" placeholder="Islami / Business / Landing Page"></div><div><label>Theme</label><input id="catalog-theme" placeholder="thumb-green"></div><div class="full"><label>Deskripsi</label><textarea id="catalog-desc"></textarea></div><div><label>Slug</label><input id="catalog-slug" placeholder="otomatis dari nama"></div><div><label>Urutan</label><input id="catalog-sort" type="number" value="0"></div><div class="full"><label>Upload gambar (JPG/PNG/WEBP, maks. 4 MB)</label><input id="catalog-image" type="file" accept="image/jpeg,image/png,image/webp"><div class="muted" id="catalog-image-current"></div></div><div><label>URL gambar manual (opsional)</label><input id="catalog-image-url" type="url"></div><div><label>URL Hero manual (opsional)</label><input id="catalog-hero-url" type="url"></div><div class="full"><label>Live / Demo URL</label><input id="catalog-live-url" type="url" placeholder="https://..."></div><div><label>Status</label><select id="catalog-active"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div><div><label>Gunakan gambar upload sebagai Hero</label><select id="catalog-use-hero"><option value="true">Ya</option><option value="false">Tidak</option></select></div></div><div class="modal-actions"><button type="button" class="btn-small" id="cancel-catalog">Batal</button><button type="submit" class="btn-small primary">Simpan Katalog</button></div></form></div></div>
+
+<script src="../assets/js/config.js"></script><script src="../assets/js/data.js"></script>
+<script>
+(()=>{
+  'use strict';
+
+  const $ = (s) => document.querySelector(s);
+  let key = sessionStorage.getItem('md_admin_key') || '';
+  let orders = [];
+  let catalog = [];
+
+  const invStatuses = ['BARU','DIKONFIRMASI','PENGERJAAN','SELESAI / PREVIEW','MENUNGGU PEMBAYARAN','REVISI','SELESAI'];
+  const webStatuses = ['BARU','KONSULTASI','MENUNGGU DP','DP DITERIMA','PENGERJAAN','PREVIEW','REVISI','MENUNGGU PELUNASAN','SELESAI'];
+  const h = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const gas = () => String(window.MD_CONFIG?.GAS_URL || '').trim();
+
+  function setMessage(id, text, isError = false) {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = isError ? '#8c4f42' : '';
+  }
+
+  function showApp() {
+    $('#auth').style.display = 'none';
+    $('#app').style.display = 'block';
+    loadOrders();
+    loadCatalog();
+  }
+
+  function showAuth() {
+    $('#auth').style.display = 'block';
+    $('#app').style.display = 'none';
+  }
+
+  async function apiPost(payload) {
+    if (!gas()) throw new Error('GAS_URL belum diisi di assets/js/config.js.');
+
+    const body = new URLSearchParams();
+    Object.entries(payload || {}).forEach(([k, v]) => body.set(k, v == null ? '' : String(v)));
+
+    let res;
+    try {
+      res = await fetch(gas(), {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+        body,
+        cache: 'no-store'
+      });
+    } catch (err) {
+      throw new Error('Tidak dapat terhubung ke Google Apps Script. Pastikan URL Web App benar dan deployment sudah diperbarui.');
+    }
+
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); }
+    catch (_) { throw new Error('Respons GAS bukan JSON. Pastikan Web App dideploy sebagai versi terbaru.'); }
+
+    if (!res.ok || !json.ok) throw new Error(json.message || `Permintaan gagal (HTTP ${res.status}).`);
+    return json;
+  }
+
+  async function apiPublicCatalog() {
+    if (!gas()) return {ok:true, items:[]};
+    const res = await fetch(`${gas()}?action=catalog_list&_=${Date.now()}`, {cache:'no-store'});
+    const text = await res.text();
+    try { return JSON.parse(text); }
+    catch (_) { throw new Error('Respons katalog publik bukan JSON.'); }
+  }
+
+  async function loadOrders() {
+    setMessage('#message', 'Memuat order...');
+    try {
+      const data = await apiPost({action:'admin_list', adminKey:key});
+      orders = Array.isArray(data.orders) ? data.orders : [];
+      populateStatusFilter();
+      renderOrders();
+      setMessage('#message', 'Terakhir dimuat: ' + new Date().toLocaleString('id-ID'));
+    } catch (e) {
+      setMessage('#message', e.message, true);
+      if (/admin key|admin_key belum|tidak valid/i.test(e.message)) {
+        sessionStorage.removeItem('md_admin_key');
+        key = '';
+        showAuth();
+      }
+    }
+  }
+
+  function populateStatusFilter() {
+    const s = $('#statusFilter');
+    const current = s.value;
+    const statuses = [...new Set(orders.map(o => o.status).filter(Boolean))];
+    s.innerHTML = '<option value="">Semua status</option>' + statuses.map(x => `<option value="${h(x)}">${h(x)}</option>`).join('');
+    s.value = statuses.includes(current) ? current : '';
+  }
+
+  function parseOrderDate(value) {
+    if (value instanceof Date) return Number.isFinite(value.getTime()) ? value.getTime() : 0;
+    if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+    const raw = String(value ?? '').trim();
+    if (!raw) return 0;
+
+    // Support ISO/GAS dates, Indonesian dd/mm/yyyy, and display strings such as
+    // "16/08/2026, 15.51.46" or "16 Aug 2026 15:51:46".
+    const direct = Date.parse(raw);
+    if (!Number.isNaN(direct)) return direct;
+
+    const months = {
+      jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5,
+      jul:6, agu:7, ags:7, aug:7, sep:8, okt:9, oct:9,
+      nov:10, des:11, dec:11
+    };
+
+    let m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[,\s]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?)?$/i);
+    if (m) {
+      return new Date(
+        Number(m[3]), Number(m[2]) - 1, Number(m[1]),
+        Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
+      ).getTime();
+    }
+
+    m = raw.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:[,\s]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?)?$/i);
+    if (m && months[m[2].toLowerCase()] != null) {
+      return new Date(
+        Number(m[3]), months[m[2].toLowerCase()], Number(m[1]),
+        Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
+      ).getTime();
+    }
+    return 0;
+  }
+
+  function orderSortValue(o) {
+    return o?.lastUpdated ?? o?.updatedAt ?? o?.updated ?? o?.['Last Updated'] ?? '';
+  }
+
+  function compareText(a, b) {
+    return String(a ?? '').trim().localeCompare(
+      String(b ?? '').trim(), 'id-ID', {numeric:true, sensitivity:'base'}
+    );
+  }
+
+  function getFilteredOrders() {
+    const searchEl = $('#search');
+    const serviceEl = $('#service');
+    const statusEl = $('#statusFilter');
+    const paymentEl = $('#paymentFilter');
+
+    // Semua nilai dinormalisasi agar data null/undefined tidak
+    // menghentikan proses filtering.
+    const q = String(searchEl?.value ?? '').trim().toLowerCase();
+    const svc = String(serviceEl?.value ?? '');
+    const st = String(statusEl?.value ?? '');
+    const pay = String(paymentEl?.value ?? '');
+
+    return orders.filter(o => {
+      const orderId = String(o?.orderId ?? '');
+      const customerName = String(o?.customerName ?? '');
+      const whatsapp = String(o?.whatsapp ?? '');
+      const service = String(o?.service ?? '');
+      const status = String(o?.status ?? '');
+      const paymentStatus = String(o?.paymentStatus ?? '');
+
+      const matchesSearch =
+        !q || `${orderId} ${customerName} ${whatsapp}`.toLowerCase().includes(q);
+
+      return matchesSearch &&
+        (!svc || service === svc) &&
+        (!st || status === st) &&
+        (!pay || paymentStatus === pay);
+    });
+  }
+
+  function sortOrders(list, mode) {
+    // Always sort a COPY so filtering/sorting never mutates the source data.
+    return [...list].sort((a, b) => {
+      let result = 0;
+
+      switch (mode) {
+        case 'updated-asc':
+          result = parseOrderDate(orderSortValue(a)) - parseOrderDate(orderSortValue(b));
+          break;
+        case 'order-asc':
+          result = compareText(a.orderId, b.orderId);
+          break;
+        case 'order-desc':
+          result = compareText(b.orderId, a.orderId);
+          break;
+        case 'customer-asc':
+          result = compareText(a.customerName, b.customerName);
+          break;
+        case 'customer-desc':
+          result = compareText(b.customerName, a.customerName);
+          break;
+        case 'updated-desc':
+        default:
+          result = parseOrderDate(orderSortValue(b)) - parseOrderDate(orderSortValue(a));
+          break;
+      }
+
+      // Stable tie-breaker makes the visual order deterministic when two rows
+      // have the same date/customer/order value.
+      return result || compareText(a.orderId, b.orderId);
+    });
+  }
+
+  function filteredOrders() {
+    const mode = $('#sortOrders').value || 'updated-desc';
+    return sortOrders(getFilteredOrders(), mode);
+  }
+
+  function renderOrders() {
+    const mode = $('#sortOrders').value || 'updated-desc';
+    const list = filteredOrders();
+    $('#m-total').textContent = orders.length;
+    $('#m-inv').textContent = orders.filter(o => o.service === 'Undangan Digital').length;
+    $('#m-web').textContent = orders.filter(o => o.service === 'Website').length;
+    $('#m-pay').textContent = orders.filter(o => o.paymentStatus !== 'LUNAS').length;
+
+    $('#orders-body').innerHTML = list.map(o => `
+      <tr>
+        <td><strong>${h(o.orderId)}</strong><br><span class="muted">${h(o.createdAt || '')}</span></td>
+        <td><strong>${h(o.customerName)}</strong><br><span class="muted">${h(o.whatsapp || '')}</span></td>
+        <td>${h(o.service)}</td>
+        <td>${h(o.package || '—')}<br><span class="muted">${h(o.templateProject || '')}</span></td>
+        <td><span class="tag">${h(o.status)}</span></td>
+        <td><span class="tag pay">${h(o.paymentStatus || 'BELUM')}</span></td>
+        <td>${h(o.lastUpdated || '—')}</td>
+        <td class="actions-cell"><button type="button" class="btn-small primary" data-edit-order="${h(o.orderId)}">Edit</button></td>
+      </tr>`).join('') || '<tr><td colspan="8">Tidak ada order.</td></tr>';
+
+    // Make it explicit which ordering is currently applied.
+    const sortLabel = $('#sortOrders').selectedOptions?.[0]?.textContent || 'Terbaru';
+    setMessage('#message', `Menampilkan ${list.length} order • Urutan: ${sortLabel}`);
+  }
+
+  function openOrderEdit(id) {
+    const o = orders.find(x => String(x.orderId) === String(id));
+    if (!o) return alert('Order tidak ditemukan di data dashboard. Silakan Refresh.');
+
+    $('#modal-title').textContent = 'Edit ' + o.orderId;
+    $('#edit-order-id').value = o.orderId;
+    const statuses = o.service === 'Website' ? webStatuses : invStatuses;
+    $('#edit-status').innerHTML = statuses.map(s => `<option value="${h(s)}">${h(s)}</option>`).join('');
+    $('#edit-status').value = o.status;
+    $('#edit-payment').value = o.paymentStatus || 'BELUM';
+    $('#edit-note').value = o.publicNote || '';
+    $('#order-modal').classList.add('show');
+  }
+
+  function openCatalogEdit(id) {
+    const x = catalog.find(v => String(v.id) === String(id)) || {};
+    $('#catalog-modal-title').textContent = id ? 'Edit Katalog' : 'Tambah Katalog';
+    $('#catalog-id').value = x.id || '';
+    $('#catalog-type').value = x.type || 'invitation';
+    $('#catalog-name').value = x.name || '';
+    $('#catalog-category').value = x.category || '';
+    $('#catalog-theme').value = x.theme || 'thumb-green';
+    $('#catalog-desc').value = x.desc || '';
+    $('#catalog-slug').value = x.slug || '';
+    $('#catalog-sort').value = x.sortOrder ?? 0;
+    $('#catalog-image-url').value = x.image || '';
+    $('#catalog-hero-url').value = x.heroImage || '';
+    $('#catalog-live-url').value = x.liveUrl || x.demoUrl || '';
+    $('#catalog-active').value = String(x.active !== false);
+    $('#catalog-use-hero').value = 'true';
+    $('#catalog-image').value = '';
+    $('#catalog-image-current').textContent = x.image ? 'Gambar saat ini tersimpan. Upload baru akan menggantikannya.' : '';
+    $('#catalog-modal').classList.add('show');
+  }
+
+  async function loadCatalog() {
+    setMessage('#catalog-message', 'Memuat katalog...');
+    try {
+      const d = await apiPost({action:'catalog_list_admin', adminKey:key});
+      catalog = Array.isArray(d.items) ? d.items : [];
+      renderCatalog();
+      setMessage('#catalog-message', `${catalog.length} item katalog.`);
+    } catch (adminErr) {
+      try {
+        const d = await apiPublicCatalog();
+        catalog = Array.isArray(d.items) ? d.items : [];
+        renderCatalog();
+        setMessage('#catalog-message', 'Menampilkan katalog publik. Login admin belum terhubung ke CMS.', true);
+      } catch (publicErr) {
+        catalog = [];
+        renderCatalog();
+        setMessage('#catalog-message', adminErr.message, true);
+        if (/admin key|admin_key belum|tidak valid/i.test(adminErr.message)) {
+          sessionStorage.removeItem('md_admin_key'); key = ''; showAuth();
+        }
+      }
+    }
+  }
+
+  function renderCatalog() {
+    $('#catalog-body').innerHTML = catalog.map(x => `
+      <tr>
+        <td><div class="catalog-preview">${x.image ? `<img src="${h(x.image)}" alt="">` : h(x.theme || '')}</div></td>
+        <td><strong>${h(x.name)}</strong><br><span class="muted">${h(x.desc).slice(0,80)}</span></td>
+        <td>${h(x.type)}</td><td>${h(x.category || '—')}</td><td>${h(x.slug)}</td>
+        <td><span class="tag ${x.active ? '' : 'off'}">${x.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+        <td>${h(x.sortOrder)}</td>
+        <td class="actions-cell"><button type="button" class="btn-small primary" data-edit-cat="${h(x.id)}">Edit</button><button type="button" class="btn-small danger" data-del-cat="${h(x.id)}">Hapus</button></td>
+      </tr>`).join('') || '<tr><td colspan="8">Belum ada katalog. Gunakan “Impor Katalog Lama”.</td></tr>';
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function saveCatalogFromForm(e) {
+    e.preventDefault();
+    const btn = e.submitter || $('#catalog-form button[type="submit"]');
+    btn.disabled = true;
+    setMessage('#catalog-message', 'Menyimpan katalog...');
+    try {
+      const file = $('#catalog-image').files[0];
+      let imageData = '', imageName = '';
+      if (file) {
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) throw new Error('Gunakan JPG, PNG, atau WEBP.');
+        if (file.size > 4 * 1024 * 1024) throw new Error('Gambar maksimal 4 MB.');
+        imageData = await readFileAsDataUrl(file);
+        imageName = file.name;
+      }
+      await apiPost({
+        action:'catalog_upsert', adminKey:key,
+        id:$('#catalog-id').value, type:$('#catalog-type').value, name:$('#catalog-name').value,
+        category:$('#catalog-category').value, theme:$('#catalog-theme').value, desc:$('#catalog-desc').value,
+        slug:$('#catalog-slug').value, sortOrder:$('#catalog-sort').value,
+        imageUrl:$('#catalog-image-url').value, heroImageUrl:$('#catalog-hero-url').value,
+        liveUrl:$('#catalog-live-url').value, active:$('#catalog-active').value,
+        useImageAsHero:$('#catalog-use-hero').value, imageData, imageName
+      });
+      $('#catalog-modal').classList.remove('show');
+      await loadCatalog();
+      setMessage('#catalog-message', 'Katalog berhasil disimpan.');
+    } catch (err) {
+      setMessage('#catalog-message', err.message, true);
+      alert(err.message);
+    } finally { btn.disabled = false; }
+  }
+
+  async function saveOrder(e) {
+    e.preventDefault();
+    const btn = e.submitter || $('#edit-form button[type="submit"]');
+    btn.disabled = true;
+    setMessage('#message', 'Menyimpan perubahan order...');
+    try {
+      await apiPost({
+        action:'admin_update', adminKey:key,
+        orderId:$('#edit-order-id').value,
+        status:$('#edit-status').value,
+        paymentStatus:$('#edit-payment').value,
+        publicNote:$('#edit-note').value
+      });
+      $('#order-modal').classList.remove('show');
+      await loadOrders();
+      setMessage('#message', 'Perubahan order berhasil disimpan.');
+    } catch (err) {
+      setMessage('#message', err.message, true);
+      alert(err.message);
+    } finally { btn.disabled = false; }
+  }
+
+  async function deleteCatalog(id) {
+    if (!confirm('Hapus item katalog ini? Gambar upload juga akan dipindahkan ke Trash Google Drive.')) return;
+    try {
+      await apiPost({action:'catalog_delete', adminKey:key, id});
+      await loadCatalog();
+      setMessage('#catalog-message', 'Katalog berhasil dihapus.');
+    } catch (e) { alert(e.message); }
+  }
+
+  async function importDefaults() {
+    const inv = (window.MD?.invitationTemplates || []).map((x,i) => ({
+      type:'invitation', slug:x.slug, name:x.name, category:x.category, theme:x.theme,
+      desc:x.desc, image:x.image || '', heroImage:x.heroImage || '', demoUrl:x.demoUrl || '', active:true, sortOrder:i
+    }));
+    const web = (window.MD?.webProjects || []).map((x,i) => ({
+      type:'website', slug:x.slug, name:x.name || x.title, category:x.category, theme:x.theme,
+      desc:x.desc, image:x.image || '', demoUrl:x.liveUrl || '', active:true, sortOrder:i
+    }));
+    const items = [...inv, ...web];
+    if (!items.length) return alert('Katalog lama tidak ditemukan di assets/js/data.js.');
+    if (!confirm(`Impor ${items.length} item dari data.js ke CMS?`)) return;
+    setMessage('#catalog-message', `Mengimpor ${items.length} item...`);
+    try {
+      const d = await apiPost({action:'catalog_bulk_upsert', adminKey:key, items:JSON.stringify(items)});
+      await loadCatalog();
+      setMessage('#catalog-message', `Berhasil mengimpor ${d.count || items.length} item.`);
+    } catch (e) { alert(e.message); setMessage('#catalog-message', e.message, true); }
+  }
+
+  // Static controls
+  $('#login').addEventListener('click', () => {
+    key = $('#admin-key').value.trim();
+    if (!key) { $('#auth-error').textContent = 'Admin Key wajib diisi.'; return; }
+    sessionStorage.setItem('md_admin_key', key);
+    $('#auth-error').textContent = '';
+    showApp();
+  });
+  $('#admin-key').addEventListener('keydown', e => { if (e.key === 'Enter') $('#login').click(); });
+  $('#logout').addEventListener('click', () => { sessionStorage.removeItem('md_admin_key'); key=''; showAuth(); });
+  $('#refresh').addEventListener('click', () => { loadOrders(); loadCatalog(); });
+  $('#cancel-edit').addEventListener('click', () => $('#order-modal').classList.remove('show'));
+  $('#cancel-catalog').addEventListener('click', () => $('#catalog-modal').classList.remove('show'));
+  $('#edit-form').addEventListener('submit', saveOrder);
+  $('#catalog-form').addEventListener('submit', saveCatalogFromForm);
+  $('#new-catalog').addEventListener('click', e => { e.preventDefault(); openCatalogEdit(''); });
+  $('#import-defaults').addEventListener('click', e => { e.preventDefault(); importDefaults(); });
+
+  // Event delegation makes actions resilient after table re-rendering.
+  document.addEventListener('click', e => {
+    const editOrder = e.target.closest('[data-edit-order]');
+    if (editOrder) { openOrderEdit(editOrder.dataset.editOrder); return; }
+    const editCat = e.target.closest('[data-edit-cat]');
+    if (editCat) { openCatalogEdit(editCat.dataset.editCat); return; }
+    const delCat = e.target.closest('[data-del-cat]');
+    if (delCat) { deleteCatalog(delCat.dataset.delCat); return; }
+    const tab = e.target.closest('[data-tab]');
+    if (tab) {
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+      tab.classList.add('active');
+      $('#'+tab.dataset.tab+'-panel').classList.add('active');
+    }
+  });
+
+  // Filter controls: gunakan event yang sesuai dan jangan biarkan satu
+  // elemen yang hilang membuat seluruh listener berikutnya gagal.
+  const bindRender = (id, eventName = 'change') => {
+    const el = $('#' + id);
+    if (!el) {
+      console.warn(`[Admin] Elemen #${id} tidak ditemukan; listener dilewati.`);
+      return;
+    }
+    el.addEventListener(eventName, renderOrders);
+  };
+
+  bindRender('search', 'input');
+  bindRender('service', 'change');
+  bindRender('statusFilter', 'change');
+  bindRender('paymentFilter', 'change');
+  bindRender('sortOrders', 'change');
+
+  // Close modals by clicking their backdrop.
+  ['#order-modal','#catalog-modal'].forEach(sel => {
+    const modal = $(sel);
+    if (!modal) {
+      console.warn(`[Admin] Modal ${sel} tidak ditemukan; listener dilewati.`);
+      return;
+    }
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+  });
+
+  if (key) showApp(); else showAuth();
+})();
+</script>
+</body></html>

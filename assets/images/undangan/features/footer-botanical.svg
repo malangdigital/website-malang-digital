@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" fill="none">
+<title>Footer Botanical</title>
+<desc>Elegant emerald and muted gold botanical line-art ornament for the footer.</desc>
+
+<!-- Fine sweeping stems -->
+<path d="M48 252C172 238 230 168 318 142C405 116 486 135 556 176C640 225 726 232 852 190"
+      stroke="#B89A62" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+<path d="M88 272C210 262 270 203 344 178C422 152 493 164 564 201C642 241 731 249 824 224"
+      stroke="#F8F5EE" stroke-width="1.5" stroke-linecap="round" opacity=".42"/>
+
+<!-- Left botanical cluster -->
+<path d="M92 250C88 205 108 163 149 128"
+      stroke="#F8F5EE" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+<path d="M112 207C78 194 61 169 65 140C96 143 114 165 112 207Z"
+      fill="#1F5C4A" opacity=".78"/>
+<path d="M124 183C132 151 154 132 184 135C178 164 157 182 124 183Z"
+      fill="#B89A62" opacity=".8"/>
+<path d="M101 229C72 226 52 208 47 184C74 181 96 197 101 229Z"
+      fill="#1F5C4A" opacity=".6"/>
+
+<!-- Right botanical cluster -->
+<path d="M792 222C796 180 775 140 735 108"
+      stroke="#F8F5EE" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+<path d="M774 181C807 169 824 145 820 117C791 121 773 143 774 181Z"
+      fill="#1F5C4A" opacity=".78"/>
+<path d="M760 157C752 127 730 110 702 114C708 141 729 157 760 157Z"
+      fill="#B89A62" opacity=".8"/>
+<path d="M785 207C813 202 833 184 838 160C811 159 791 176 785 207Z"
+      fill="#1F5C4A" opacity=".6"/>
+
+<!-- Gold center ornament -->
+<path d="M430 145v54M403 172h54"
+      stroke="#B89A62" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+<circle cx="430" cy="172" r="5" fill="#B89A62" opacity=".8"/>
+
+<!-- Small floating dots -->
+<circle cx="212" cy="106" r="4" fill="#B89A62" opacity=".7"/>
+<circle cx="678" cy="103" r="4" fill="#B89A62" opacity=".7"/>
+<circle cx="264" cy="221" r="3" fill="#F8F5EE" opacity=".55"/>
+<circle cx="640" cy="218" r="3" fill="#F8F5EE" opacity=".55"/>
+</svg>

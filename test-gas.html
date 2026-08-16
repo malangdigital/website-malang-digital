@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test GAS | Malang Digital</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 18px}code,pre{background:#f5f1e8;padding:8px;border-radius:8px}button{padding:10px 14px}</style>
+</head><body>
+<h1>Test Google Apps Script</h1>
+<p>Isi GAS_URL di <code>assets/js/config.js</code>, lalu masukkan Order ID.</p>
+<input id="id" placeholder="MD-INV-26001" style="width:100%;padding:10px">
+<button id="btn">Test Status</button>
+<pre id="out">Belum diuji.</pre>
+<script src="assets/js/config.js"></script>
+<script>
+document.getElementById('btn').onclick=async()=>{
+ const url=(window.MD_CONFIG||{}).GAS_URL;
+ const id=document.getElementById('id').value.trim();
+ const out=document.getElementById('out');
+ if(!url){out.textContent='GAS_URL masih kosong.';return;}
+ if(!id){out.textContent='Order ID kosong.';return;}
+ try{
+   const r=await fetch(url+'?orderId='+encodeURIComponent(id));
+   out.textContent=JSON.stringify(await r.json(),null,2);
+ }catch(e){out.textContent='Request gagal: '+e.message;}
+};
+</script>
+</body></html>

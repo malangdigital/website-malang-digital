@@ -1,0 +1,91 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./assets/css/styles.css"><script defer src="./assets/js/data.js"></script><script defer src="./assets/js/app.js"></script><title>FAQ | Malang Digital</title></head><body><header class="topbar"><div class="container nav">
+<a class="brand" href="./index.html" aria-label="Malang Digital"><img class="brand-mark" src="./assets/images/branding/logo-malang-digital-transparent.png" alt="Malang Digital"><span class="brand-copy"><img class="brand-wordmark" src="./assets/images/branding/malang-digital-transparent.png" alt="Malang Digital"><span class="brand-tagline">Undangan Digital • Website Profesional</span></span></a>
+<nav class="main-nav" aria-label="Navigasi utama">
+<a href="./index.html">Beranda</a>
+<div class="nav-dropdown"><a class="nav-parent" href="./undangan.html">Undangan Digital <span class="dropdown-chevron" aria-hidden="true"></span></a><div class="nav-menu"><a href="./undangan/portfolio.html">Portofolio</a><a href="./undangan/harga.html">Katalog &amp; Harga</a></div></div>
+<div class="nav-dropdown"><a class="nav-parent" href="./website.html">Website <span class="dropdown-chevron" aria-hidden="true"></span></a><div class="nav-menu"><a href="./website/portfolio.html">Portofolio</a><a href="./website/harga.html">Katalog &amp; Harga</a></div></div>
+<a href="./cara-pemesanan.html">Cara Pemesanan</a><a href="./tentang.html">Tentang Kami</a>
+</nav>
+<a class="nav-cta" data-wa-message="Halo Malang Digital, saya ingin konsultasi tentang layanan Anda.">WhatsApp ↗</a><button class="mobile-toggle" aria-label="Buka menu">☰</button>
+</div></header><style>
+.info-page{background:var(--ivory)}
+.info-hero{position:relative;overflow:hidden;isolation:isolate;padding:76px 0 72px;background:linear-gradient(135deg,#faf7ef 0%,#f2ecdf 100%)}
+.info-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 35%,rgba(255,255,255,.95),transparent 34%),radial-gradient(circle at 85% 20%,rgba(184,154,98,.08),transparent 32%);z-index:-2}
+.info-hero-ornament{position:absolute;right:-4%;top:-20%;width:54%;height:145%;background:url('./assets/images/decorative/cta-ornament.svg') right center/contain no-repeat;opacity:.18;z-index:-1;pointer-events:none}
+.info-hero-copy{position:relative;z-index:2;max-width:900px}
+.info-hero h1{font:600 clamp(46px,5vw,72px)/.95 var(--serif);color:var(--deep);margin:10px 0 18px;max-width:900px}
+.info-hero p:last-child{max-width:720px;color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+.info-content{padding:82px 0 90px;background:var(--surface)}
+.info-content-inner{max-width:940px;margin:0 auto}
+.info-section{padding:0 0 46px;margin:0 0 46px;border-bottom:1px solid #e7e0d3}
+.info-section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.info-section-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.info-section-num{flex:0 0 auto;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.5px;padding-top:7px}
+.info-section h2{font:600 34px/1.05 var(--serif);color:var(--deep);margin:0}
+.info-section p,.info-section li{color:var(--muted);font-size:14px;line-height:1.8}
+.info-section p{margin:0 0 14px}.info-section ul{margin:10px 0 0;padding-left:20px}.info-section li{margin:4px 0}
+.info-subtitle{font:600 23px/1.1 var(--serif);color:var(--deep);margin:24px 0 8px}
+.info-note{background:#f6f1e7;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:18px 20px;margin:20px 0;color:var(--text);font-size:13px;line-height:1.7}
+.faq-groups{display:grid;gap:28px}
+.faq-group{background:var(--ivory);border:1px solid var(--border);border-radius:18px;padding:24px}
+.faq-group h2{font:600 29px/1.1 var(--serif);color:var(--deep);margin:0 0 16px}
+.faq-accordion{border-top:1px solid #e4ddcf}
+.faq-accordion details{border-bottom:1px solid #e4ddcf}
+.faq-accordion summary{list-style:none;cursor:pointer;padding:17px 4px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--text);font-size:14px;font-weight:600}
+.faq-accordion summary::-webkit-details-marker{display:none}
+.faq-accordion summary::after{content:'+';color:var(--gold);font-size:20px;font-weight:400;line-height:1;transition:transform .2s}
+.faq-accordion details[open] summary::after{content:'−'}
+.faq-answer{padding:0 28px 18px 4px;color:var(--muted);font-size:13px;line-height:1.7}
+.info-cta-section{padding:0 0 90px;background:var(--surface)}
+.info-cta{position:relative;overflow:hidden;isolation:isolate;background:var(--deep);border-radius:24px;padding:48px 54px;display:flex;align-items:center;justify-content:space-between;gap:32px;color:#fff}
+.info-cta-copy{position:relative;z-index:2;max-width:720px}.info-cta .eyebrow{color:var(--gold);margin:0 0 8px}.info-cta h2{font:600 clamp(34px,4vw,50px)/1 var(--serif);margin:0 0 10px;color:#fffdf8}.info-cta p{margin:0;color:rgba(255,253,248,.72);font-size:14px;line-height:1.7}.info-cta .btn{position:relative;z-index:2;flex-shrink:0}.info-cta .btn-primary{background:var(--gold);border-color:var(--gold);color:#fffdf8}.info-cta-ornament{position:absolute;right:-20px;bottom:-80px;width:470px;opacity:.25;pointer-events:none;z-index:0}
+.info-footer{position:relative;overflow:hidden}.info-footer-art{position:absolute;right:-40px;bottom:-65px;width:620px;opacity:.20;pointer-events:none;z-index:1}.info-footer .footer-grid,.info-footer .copyright{position:relative;z-index:2}
+@media(max-width:700px){.info-hero{padding:58px 0 52px}.info-hero-ornament{width:92%;height:120%;right:-24%;top:0;opacity:.14}.info-hero h1{font-size:45px;max-width:360px}.info-hero p:last-child{font-size:13px;max-width:350px}.info-content{padding:58px 0 68px}.info-section{padding-bottom:36px;margin-bottom:36px}.info-section-head{gap:12px}.info-section h2{font-size:29px}.info-section p,.info-section li{font-size:13px}.faq-group{padding:18px;border-radius:16px}.faq-group h2{font-size:25px}.faq-accordion summary{font-size:12px;padding:15px 2px}.faq-answer{font-size:11px;padding-right:8px}.info-cta-section{padding:0 0 62px}.info-cta{display:block;padding:34px 24px;border-radius:20px}.info-cta h2{font-size:34px}.info-cta p{font-size:12px}.info-cta .btn{margin-top:20px}.info-cta-ornament{width:340px;right:-90px;bottom:-30px}.info-footer-art{width:440px;right:-100px;bottom:-45px}.info-footer .footer-grid{grid-template-columns:1fr 1fr}}
+</style><main class="info-page">
+<section class="info-hero"><img class="info-hero-ornament" src="./assets/images/decorative/cta-ornament.svg" alt="" aria-hidden="true"><div class="container info-hero-copy"><p class="eyebrow">INFORMASI</p><h1>Pertanyaan yang sering ditanyakan</h1><p>Temukan jawaban atas pertanyaan umum seputar Undangan Digital, Website Profesional, paket layanan, proses pemesanan, hingga pembayaran.</p></div></section>
+<section class="info-content"><div class="container info-content-inner"><div class="faq-groups">
+<div class="faq-group"><h2>💌 Tentang Undangan Digital</h2><div class="faq-accordion">
+<details><summary>Apa itu Undangan Digital?</summary><div class="faq-answer">Undangan Digital adalah undangan berbasis website yang dapat dibagikan melalui tautan dan diakses melalui berbagai perangkat.</div></details>
+<details><summary>Apa saja fitur yang tersedia?</summary><div class="faq-answer">Fitur mengikuti paket dan kebutuhan yang dipilih, seperti countdown, Google Maps, gallery, music, RSVP, dan Digital Gift.</div></details>
+<details><summary>Apakah undangan bisa dibuka melalui HP?</summary><div class="faq-answer">Ya. Undangan dirancang responsive sehingga dapat dibuka melalui smartphone, tablet, maupun desktop.</div></details>
+<details><summary>Apakah bisa menggunakan nama tamu yang berbeda-beda?</summary><div class="faq-answer">Fitur nama tamu dapat disesuaikan dengan layanan yang dipilih dan kebutuhan acara.</div></details>
+<details><summary>Apakah link undangan bisa langsung dibagikan ke WhatsApp?</summary><div class="faq-answer">Ya. Setelah undangan siap, tautannya dapat dibagikan melalui WhatsApp maupun platform lainnya.</div></details>
+<details><summary>Apakah undangan bisa direvisi?</summary><div class="faq-answer">Ya. Revisi tersedia sesuai ketentuan dan jumlah revisi yang termasuk dalam paket yang dipilih.</div></details>
+<details><summary>Berapa lama undangan aktif?</summary><div class="faq-answer">Masa aktif mengikuti paket yang dipilih. Detail masa aktif dapat dilihat pada halaman Katalog &amp; Harga.</div></details>
+<details><summary>Apakah galeri foto bisa ditambahkan?</summary><div class="faq-answer">Ya. Galeri foto merupakan salah satu fitur yang dapat digunakan sesuai paket yang dipilih.</div></details>
+<details><summary>Apakah bisa menambahkan musik/video?</summary><div class="faq-answer">Fitur musik dan video dapat digunakan sesuai dukungan paket dan kebutuhan undangan.</div></details>
+<details><summary>Apakah bisa menggunakan domain sendiri?</summary><div class="faq-answer">Kebutuhan domain custom dapat dikonsultasikan terlebih dahulu agar dapat disesuaikan dengan paket dan kebutuhan project.</div></details>
+</div></div>
+<div class="faq-group"><h2>💻 Tentang Website Profesional</h2><div class="faq-accordion">
+<details><summary>Website apa saja yang bisa dibuat?</summary><div class="faq-answer">Malang Digital dapat membantu membuat landing page, portfolio, company profile, dan website custom sesuai kebutuhan.</div></details>
+<details><summary>Apakah desain website bisa custom?</summary><div class="faq-answer">Ya. Desain dapat disesuaikan dengan identitas, kebutuhan, dan referensi yang diberikan customer.</div></details>
+<details><summary>Apakah saya bisa memberikan referensi desain?</summary><div class="faq-answer">Tentu. Referensi dapat digunakan sebagai bahan diskusi untuk menentukan arah visual dan kebutuhan project.</div></details>
+<details><summary>Apakah website responsive di HP?</summary><div class="faq-answer">Ya. Website dirancang agar dapat menyesuaikan tampilan pada perangkat desktop maupun mobile.</div></details>
+<details><summary>Apakah bisa menggunakan domain sendiri?</summary><div class="faq-answer">Bisa dikonsultasikan sesuai kebutuhan domain dan setup project.</div></details>
+<details><summary>Apakah hosting sudah termasuk?</summary><div class="faq-answer">Ketentuan hosting mengikuti paket website yang dipilih. Detailnya dapat dikonfirmasi sebelum pemesanan.</div></details>
+<details><summary>Berapa lama proses pengerjaan website?</summary><div class="faq-answer">Durasi pengerjaan bergantung pada jenis website, tingkat customisasi, kelengkapan materi, dan respons customer selama proses.</div></details>
+<details><summary>Apakah tersedia revisi?</summary><div class="faq-answer">Ya. Revisi tersedia sesuai ketentuan paket yang dipilih.</div></details>
+</div></div>
+<div class="faq-group"><h2>💰 Paket &amp; Pembayaran</h2><div class="faq-accordion">
+<details><summary>Apa perbedaan paket Basic dan Eksklusif?</summary><div class="faq-answer">Perbedaan paket terletak pada fitur, masa aktif, tingkat fleksibilitas, serta layanan yang termasuk di dalamnya. Detail lengkap tersedia pada halaman Katalog &amp; Harga.</div></details>
+<details><summary>Bagaimana sistem pembayarannya?</summary><div class="faq-answer">Sistem pembayaran mengikuti ketentuan yang disepakati saat proses pemesanan. Detail pembayaran akan disampaikan sebelum project dimulai.</div></details>
+<details><summary>Apakah harus membayar penuh di awal?</summary><div class="faq-answer">Ketentuan pembayaran dapat disesuaikan dengan paket dan kesepakatan project.</div></details>
+<details><summary>Apakah ada biaya tambahan?</summary><div class="faq-answer">Jika terdapat kebutuhan di luar cakupan paket, biaya tambahan akan dikomunikasikan terlebih dahulu sebelum dikerjakan.</div></details>
+<details><summary>Apakah harga bisa berubah?</summary><div class="faq-answer">Harga dapat diperbarui dari waktu ke waktu. Harga yang berlaku adalah harga yang tercantum pada saat pemesanan.</div></details>
+</div></div>
+<div class="faq-group"><h2>📦 Setelah Pemesanan</h2><div class="faq-accordion">
+<details><summary>Bagaimana cara mengirimkan data?</summary><div class="faq-answer">Data project dapat dikirimkan melalui media komunikasi yang disepakati, seperti WhatsApp atau media lain yang diinformasikan oleh Malang Digital.</div></details>
+<details><summary>Berapa lama proses pengerjaan?</summary><div class="faq-answer">Waktu pengerjaan bergantung pada jenis layanan, kelengkapan data, dan tingkat customisasi project.</div></details>
+<details><summary>Bagaimana proses revisi?</summary><div class="faq-answer">Hasil project akan disampaikan untuk ditinjau. Customer dapat memberikan masukan sesuai jumlah revisi yang termasuk dalam paket.</div></details>
+<details><summary>Bagaimana jika ada kesalahan data setelah website/undangan selesai?</summary><div class="faq-answer">Segera hubungi Malang Digital agar dapat diperiksa dan ditentukan apakah perubahan tersebut termasuk dalam cakupan revisi atau memerlukan penyesuaian tambahan.</div></details>
+<details><summary>Bagaimana cara mendapatkan link final?</summary><div class="faq-answer">Setelah project disetujui dan proses finalisasi selesai, link final akan diberikan melalui kontak yang digunakan saat pemesanan.</div></details>
+</div></div>
+</div></div></section>
+<section class="info-cta-section"><div class="container"><div class="info-cta"><img class="info-cta-ornament" src="./assets/images/decorative/cta-ornament.svg" alt="" aria-hidden="true"><div class="info-cta-copy"><p class="eyebrow">MASIH PUNYA PERTANYAAN?</p><h2>Jangan ragu untuk menghubungi kami.</h2><p>Kami siap membantu menjelaskan kebutuhan Anda sebelum project dimulai.</p></div><a class="btn btn-primary" data-wa-message="Halo Malang Digital, saya masih punya pertanyaan tentang layanan Anda.">Chat WhatsApp ↗</a></div></div></section>
+</main><footer class="footer info-footer"><img class="info-footer-art" src="./assets/images/decorative/footer-botanical.svg" alt="" aria-hidden="true"><div class="container footer-grid">
+<div><img class="footer-logo" src="./assets/images/branding/malang-digital-transparent.png" alt="Malang Digital"><p>Undangan Digital &amp; Website Profesional untuk kebutuhan personal, event, dan bisnis.</p></div>
+<div><h4>Menu</h4><a href="./index.html">Beranda</a><a href="./undangan.html">Undangan Digital</a><a href="./website.html">Website</a><a href="./cara-pemesanan.html">Cara Pemesanan</a><a href="./tentang.html">Tentang Kami</a></div>
+<div><h4>Layanan</h4><a href="./undangan/portfolio.html">Portofolio Undangan</a><a href="./undangan/harga.html">Katalog Undangan</a><a href="./website/portfolio.html">Portfolio Website</a><a href="./website/harga.html">Katalog Website</a></div>
+<div><h4>Bantuan</h4><a href="./cek-status.html">Cek Status Pesanan</a><a href="./faq.html">FAQ</a><a href="./terms.html">Syarat &amp; Ketentuan</a><a href="./privacy.html">Kebijakan Privasi</a></div>
+<div><h4>Hubungi</h4><a data-wa-message="Halo Malang Digital, saya ingin konsultasi.">WhatsApp</a><span>Malang, Indonesia</span></div><div class="footer-social"><h4>Ikuti Kami</h4><div class="footer-social-links"><a href="https://instagram.com/malangdigital.official" target="_blank" rel="noopener noreferrer" aria-label="Instagram Malang Digital"><span class="social-name">Instagram</span><img class="social-icon" src="assets/images/social/instagram-icon.svg" alt=""></a><a href="https://www.tiktok.com/@malangdigital.official" target="_blank" rel="noopener noreferrer" aria-label="TikTok Malang Digital"><span class="social-name">TikTok</span><img class="social-icon" src="assets/images/social/tiktok-icon.svg" alt=""></a><a href="https://www.youtube.com/@malangdigital.official" target="_blank" rel="noopener noreferrer" aria-label="YouTube Malang Digital"><span class="social-name">YouTube</span><img class="social-icon" src="assets/images/social/youtube-icon.svg" alt=""></a></div></div>
+</div><div class="container copyright">© 2026 Malang Digital. All Rights Reserved.</div></footer></body></html>

@@ -1,0 +1,10 @@
+MALANG DIGITAL - FINAL CLEAN
+
+1. Hapus folder project lama malang-digital-homepage sebelum menyalin versi ini.
+2. Extract folder ini sebagai satu project.
+3. Buka folder project ini di VS Code.
+4. Jalankan ROOT index.html dengan Live Server.
+5. Homepage adalah: ./index.html
+6. Admin adalah: ./admin/dashboard.html
+
+Penting: jangan mengganti root index.html dengan file admin/dashboard.html.
